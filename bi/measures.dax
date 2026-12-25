@@ -1,0 +1,11 @@
+Applications = COUNTROWS(Facts)
+
+Mean default risk = AVERAGE(Facts[pd_12m])
+
+Observed default rate = AVERAGE(Facts[actual])
+
+Non-default probability = AVERAGE(Facts[repayment_proxy])
+
+Mean late rate = AVERAGE(Facts[late_rate])
+
+Brier score = AVERAGEX(Facts, POWER(Facts[actual]-Facts[pd_12m],2))

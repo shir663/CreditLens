@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.csv -text
+*.xlsx binary
+*.npy binary
+*.ubj binary
+*.cbm binary
+Dashboard.html linguist-generated=true
+results/** linguist-generated=true
+*.pbir linguist-generated=true
+*.bim linguist-generated=true
+*.pbism linguist-generated=true
+bi/**/*.json linguist-generated=true

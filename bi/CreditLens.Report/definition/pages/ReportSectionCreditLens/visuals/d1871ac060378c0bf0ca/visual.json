@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "d1871ac060378c0bf0ca",
+  "position": {
+    "x": 646,
+    "y": 155,
+    "z": 5,
+    "width": 610,
+    "height": 295,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Facts"
+                    }
+                  },
+                  "Property": "thin_file"
+                }
+              },
+              "queryRef": "Facts.thin_file",
+              "nativeQueryRef": "thin_file"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Facts"
+                    }
+                  },
+                  "Property": "Observed default rate"
+                }
+              },
+              "queryRef": "Facts.Observed default rate",
+              "nativeQueryRef": "Observed default rate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

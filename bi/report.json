@@ -1,0 +1,55 @@
+{
+  "brand": "CreditLens",
+  "title": "Credit monitoring",
+  "file": "holdout.csv",
+  "fields": {
+    "application": "int64",
+    "thin_file": "int64",
+    "history_months": "int64",
+    "actual": "int64",
+    "pd_12m": "double",
+    "repayment_proxy": "double",
+    "late_rate": "double",
+    "utilization": "double"
+  },
+  "measures": {
+    "Applications": [
+      "COUNTROWS(Facts)",
+      "int"
+    ],
+    "Mean default risk": [
+      "AVERAGE(Facts[pd_12m])",
+      "pct"
+    ],
+    "Observed default rate": [
+      "AVERAGE(Facts[actual])",
+      "pct"
+    ],
+    "Non-default probability": [
+      "AVERAGE(Facts[repayment_proxy])",
+      "pct"
+    ],
+    "Mean late rate": [
+      "AVERAGE(Facts[late_rate])",
+      "pct"
+    ],
+    "Brier score": [
+      "AVERAGEX(Facts, POWER(Facts[actual]-Facts[pd_12m],2))",
+      "float"
+    ]
+  },
+  "charts": [
+    [
+      "history_months",
+      "Mean default risk"
+    ],
+    [
+      "thin_file",
+      "Observed default rate"
+    ]
+  ],
+  "dimensions": [
+    "thin_file",
+    "history_months"
+  ]
+}

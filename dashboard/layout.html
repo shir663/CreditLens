@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CreditLens | Repayment risk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+:root{--ink:#14284c;--accent:#3055b6;--paper:#f2f5fb;--edge:#162b4620;--muted:#647183;--alert:#bf5528}
+.wrap{max-width:1270px;width:92%;margin:auto}header{color:#fff;background:var(--ink)}.brand,.flex,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.line{justify-content:space-between}.brand{font-weight:700;font-size:21px;letter-spacing:-.7px}
+.brand b{font-size:14px;padding:7px 8px;border:1px solid #ffffff4a;background:#ffffff10;border-radius:10px}
+header .wrap{min-height:72px;padding:13px 0}.brand i{font:500 13px 'Segoe UI',Arial;letter-spacing:.3px;border-left:1px solid #ffffff44;color:#d0dae5;padding-left:16px}
+.tag{font-size:12px;color:#fff;background:#ffffff12;padding:6px 12px;border-radius:20px}
+h1,h2,p{margin:0}h1{font-size:clamp(30px,3.2vw,41px);letter-spacing:-1.5px;line-height:1.2}h2{font-size:18px;letter-spacing:-.5px;line-height:1.3}
+p,small,footer{color:var(--muted)}small{font-size:12px}.intro{padding:30px 0 21px}.intro p{margin-top:7px}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:9px;min-height:37px;padding:6px 12px;background:white;max-width:100%}
+input[type=range]{padding:0;accent-color:var(--accent);min-height:24px;width:min(200px,50vw)} input[type=number]{width:112px}
+button,select{cursor:pointer}button{background:var(--accent);color:#fff;font-weight:600}button:hover{filter:brightness(.91)}button.alt{color:var(--accent);background:white}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.panel,.box{background:#fff;border-radius:15px;border:1px solid var(--edge);box-shadow:0 2px 6px #162b4604;min-width:0}
+#controls{padding:15px 20px;gap:18px;margin-bottom:16px}label{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:var(--ink);font-weight:550;font-size:13px}label output{color:var(--accent);font-weight:700}
+.cards,.split{display:grid;gap:16px;margin-bottom:16px}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.box{padding:18px 21px;overflow:hidden}
+.box>span{display:block;color:#566478;font-size:13px;font-weight:600}.box strong{display:block;font-size:clamp(25px,2.45vw,35px);line-height:1.22;letter-spacing:-1px;margin:7px 0;overflow-wrap:anywhere}
+.box:first-child{background:var(--ink);border-color:var(--ink);color:white}.box:first-child small,.box:first-child>span{color:#d4e3ef}
+.split{grid-template-columns:minmax(0,1.58fr) minmax(300px,1fr)}.panel{padding:22px}.panel p,.deck{font-size:13px;margin-top:5px}.bars{display:grid;gap:12px;margin:19px 0 9px}
+.bar{display:grid;grid-template-columns:35% 1fr auto;align-items:center;gap:10px;font-size:13px}.bar b{text-align:right;min-width:56px;font-weight:600}
+.track{height:9px;border-radius:9px;background:#edf1f5;overflow:hidden}.track i{display:block;height:100%;border-radius:8px;background:var(--accent)}
+.chart{display:block;width:100%;max-height:265px;overflow:visible;margin:14px auto 6px}.chart text{fill:var(--muted);font:12px 'Segoe UI',Arial}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.chips span{padding:5px 10px;border-radius:8px;background:var(--paper);font-weight:500;font-size:12px}
+.notice{border-left:3px solid var(--accent);padding:11px 16px;background:var(--paper);border-radius:0 9px 9px 0;margin:18px 0 0;font-size:13px}
+.scroll{overflow:auto;max-height:440px;margin:15px -21px -17px}table{border-spacing:0;border-collapse:separate;width:100%;white-space:nowrap;text-align:right}
+td,th{font-size:13px;padding:12px 20px;border-top:1px solid #ebeff3}th{position:sticky;top:0;background:#f7f9fc;color:#526074;text-align:right;font-size:12px;font-weight:600}
+td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}tbody tr:hover{background:var(--paper)}
+.pos,.neg{font-weight:600}.pos{color:#0d795f}.neg{color:#b34527}.pill{display:inline-block;padding:3px 9px;background:var(--paper);color:var(--accent);border-radius:10px;font-size:12px}
+footer{display:flex;justify-content:space-between;gap:12px;padding:20px 0 36px;font-size:12px;flex-wrap:wrap}
+@media(max-width:890px){.cards{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.panel{padding:18px}.scroll{margin:12px -17px -14px}.cards,.split{gap:10px}.box{padding:15px}.intro{padding-top:23px}}
+@media(max-width:530px){.brand i{display:none}.brand{font-size:18px;gap:8px}.tag{font-size:11px}.intro p{font-size:13px}.box strong{font-size:23px}.box{padding:12px}.box small{font-size:11px}.bar{font-size:12px;gap:7px}.chart text{font-size:16px}#controls{gap:10px;padding:13px}.panel h2{font-size:17px}.bar b{min-width:38px}.wrap{width:93%}th,td{padding:10px 13px}select{max-width:210px}}
+</style></head>
+<body>
+<header><div class="wrap line"><div class="brand"><b>CL</b>CreditLens<i>Model validation</i></div><div class="tag">Simulated data</div></div></header>
+<main class="wrap"><section class="intro line"><div><h1>Repayment risk</h1><p>Compare borrowers with limited and established credit histories across the held-out cohort.</p></div><button id="download">Export view ↓</button></section>
+<div class="panel flex" id="controls"></div>
+<section class="cards" id="cards"></section>
+<section class="split"><div id="primary" class="panel"></div><div id="secondary" class="panel"></div></section>
+<section class="panel" id="detail"></section>
+<footer><span>CreditLens &nbsp; / &nbsp; B Mubashshir Alam Khan</span><span>Offline analysis &nbsp; / &nbsp; Reproducible example</span></footer>
+</main>
+<script type="application/json" id="payload">@@data@@</script>
+<script>@@core@@</script>
+<script>@@app@@</script>
+</body></html>
